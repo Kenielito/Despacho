@@ -491,6 +491,11 @@ function App({ currentUser, onLogout }) {
     setDispatches(p=>p.filter(d=>d.id!==id));
   };
 
+  const deleteRecord = async id => {
+    await call({action:"delete", table:"records", id});
+    setRecords(p=>p.filter(x=>x.id!==id));
+  };
+
   const closeShift = async () => {
     const slip={id:`slip-${Date.now()}`,date:fmtDate(new Date()),rawDate:todayKey(),
       closedAt:new Date().toISOString(),dispatches:[...dispatches],
@@ -854,7 +859,7 @@ function App({ currentUser, onLogout }) {
                     </div>
                     <div style={{display:"flex",gap:8,flex:"0 0 auto"}}>
                       <button style={S.btnP} onClick={()=>openSlip(r, setSlipView)}>🖨 Ver Slip</button>
-                      <button style={S.btnX} onClick={()=>setRecords(p=>p.filter(x=>x.id!==r.id))}>🗑</button>
+                      <button style={S.btnX} onClick={()=>deleteRecord(r.id)}>🗑</button>
                     </div>
                   </div>
                 ))}
