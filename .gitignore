@@ -5,3 +5,4 @@ node_modules/
 .env*.local
 despacho-app.zip
 despacho/
+.vercel
